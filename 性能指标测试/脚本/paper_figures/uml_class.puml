@@ -1,0 +1,79 @@
+@startuml class
+skinparam monochrome false
+skinparam backgroundColor #FFFFFF
+title 交通标志实时检测系统 — 类图
+
+class MainWindow {
+    - engine_type : str
+    - conf_threshold : float
+    - model : DetectionEngine
+    + init_ui() : void
+    + load_model(path: str) : void
+    + switch_engine(engine: str) : void
+    + set_threshold(val: float) : void
+    + detect_image(path: str) : void
+    + detect_video(path: str) : void
+    + open_camera() : void
+    + update_display(frame: ndarray) : void
+}
+
+interface DetectionEngine {
+    + load(path: str) : void
+    + predict(frame: ndarray) : list[Detection]
+    + get_fps() : float
+}
+
+class PyTorchEngine {
+    - model : YOLO
+    - device : str
+    + load(path: str) : void
+    + predict(frame: ndarray) : list[Detection]
+    + get_fps() : float
+}
+
+class ONNXEngine {
+    - session : InferenceSession
+    - input_name : str
+    + load(path: str) : void
+    + predict(frame: ndarray) : list[Detection]
+    + get_fps() : float
+}
+
+class Detection {
+    + bbox : list[float]
+    + label : str
+    + confidence : float
+    + class_id : int
+}
+
+class DetectionThread {
+    - engine : DetectionEngine
+    - source : str
+    + run() : void
+    + stop() : void
+    + result_ready : Signal
+}
+
+class Preprocessor {
+    + resize(img: ndarray, size: int) : ndarray
+    + normalize(img: ndarray) : ndarray
+    + to_tensor(img: ndarray) : ndarray
+}
+
+class Postprocessor {
+    + nms(boxes, scores, iou_thr: float) : list
+    + draw_results(img, detections) : ndarray
+    + calc_fps(times: list) : float
+}
+
+MainWindow "1" --> "1" DetectionThread : 创建
+MainWindow "1" --> "1" DetectionEngine : 持有
+DetectionThread --> DetectionEngine : 调用
+DetectionEngine <|.. PyTorchEngine : 实现
+DetectionEngine <|.. ONNXEngine : 实现
+PyTorchEngine ..> Preprocessor : 使用
+ONNXEngine ..> Preprocessor : 使用
+PyTorchEngine ..> Postprocessor : 使用
+ONNXEngine ..> Postprocessor : 使用
+DetectionEngine ..> Detection : 返回
+@enduml

@@ -1,0 +1,57 @@
+论文图表收集清单
+========================================================================
+
+
+【baseline】
+  ✅          results.png                                   paper_figures\fig_baseline_results.png
+  ✅          confusion_matrix.png                          paper_figures\fig_baseline_confusion_matrix.png
+  ✅          confusion_matrix_normalized.png               paper_figures\fig_baseline_confusion_matrix_normalized.png
+  ✅          PR_curve.png                                  paper_figures\fig_baseline_PR_curve.png
+  ✅          F1_curve.png                                  paper_figures\fig_baseline_F1_curve.png
+  ✅          P_curve.png                                   paper_figures\fig_baseline_P_curve.png
+  ✅          R_curve.png                                   paper_figures\fig_baseline_R_curve.png
+  ✅          val_batch0_pred.jpg                           paper_figures\fig_baseline_val_batch0_pred.jpg
+  ✅          val_batch1_pred.jpg                           paper_figures\fig_baseline_val_batch1_pred.jpg
+
+【cbam】
+  ✅          results.png                                   paper_figures\fig_cbam_results.png
+  ✅          confusion_matrix.png                          paper_figures\fig_cbam_confusion_matrix.png
+  ✅          confusion_matrix_normalized.png               paper_figures\fig_cbam_confusion_matrix_normalized.png
+  ✅          PR_curve.png                                  paper_figures\fig_cbam_PR_curve.png
+  ✅          F1_curve.png                                  paper_figures\fig_cbam_F1_curve.png
+  ✅          P_curve.png                                   paper_figures\fig_cbam_P_curve.png
+  ✅          R_curve.png                                   paper_figures\fig_cbam_R_curve.png
+  ✅          val_batch0_pred.jpg                           paper_figures\fig_cbam_val_batch0_pred.jpg
+  ✅          val_batch1_pred.jpg                           paper_figures\fig_cbam_val_batch1_pred.jpg
+
+【wiou】
+  ✅          results.png                                   paper_figures\fig_wiou_results.png
+  ✅          confusion_matrix.png                          paper_figures\fig_wiou_confusion_matrix.png
+  ✅          confusion_matrix_normalized.png               paper_figures\fig_wiou_confusion_matrix_normalized.png
+  ✅          PR_curve.png                                  paper_figures\fig_wiou_PR_curve.png
+  ✅          F1_curve.png                                  paper_figures\fig_wiou_F1_curve.png
+  ✅          P_curve.png                                   paper_figures\fig_wiou_P_curve.png
+  ✅          R_curve.png                                   paper_figures\fig_wiou_R_curve.png
+  ✅          val_batch0_pred.jpg                           paper_figures\fig_wiou_val_batch0_pred.jpg
+  ✅          val_batch1_pred.jpg                           paper_figures\fig_wiou_val_batch1_pred.jpg
+
+【final】
+  ✅          results.png                                   paper_figures\fig_final_results.png
+  ✅          confusion_matrix.png                          paper_figures\fig_final_confusion_matrix.png
+  ✅          confusion_matrix_normalized.png               paper_figures\fig_final_confusion_matrix_normalized.png
+  ✅          PR_curve.png                                  paper_figures\fig_final_PR_curve.png
+  ✅          F1_curve.png                                  paper_figures\fig_final_F1_curve.png
+  ✅          P_curve.png                                   paper_figures\fig_final_P_curve.png
+  ✅          R_curve.png                                   paper_figures\fig_final_R_curve.png
+  ✅          val_batch0_pred.jpg                           paper_figures\fig_final_val_batch0_pred.jpg
+  ✅          val_batch1_pred.jpg                           paper_figures\fig_final_val_batch1_pred.jpg
+
+
+论文插图建议对应关系：
+------------------------------------------------------------------------
+图4-1  fig_baseline_results.png          （Baseline 训练曲线）
+图4-2  fig_final_results.png             （最终方案训练曲线）
+图4-3  fig_final_confusion_matrix.png    （混淆矩阵）
+图4-4  fig_final_PR_curve.png            （PR 曲线）
+图4-5  fig_final_val_batch0_pred.jpg     （检测效果样例）
+图4-6  fig_baseline_val_batch0_pred.jpg  （Baseline效果对比）

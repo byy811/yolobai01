@@ -1,0 +1,41 @@
+@startuml usecase
+skinparam monochrome false
+skinparam backgroundColor #FFFFFF
+skinparam actorStyle awesome
+left to right direction
+title 交通标志实时检测系统 — 用例图
+
+actor "用户" as User
+
+rectangle "交通标志检测系统" {
+    usecase "启动/退出系统"       as UC1
+    usecase "选择输入模式"         as UC2
+    usecase "  图片检测"           as UC2a
+    usecase "  视频检测"           as UC2b
+    usecase "  摄像头实时检测"     as UC2c
+    usecase "选择推理引擎"         as UC3
+    usecase "  PyTorch 推理"       as UC3a
+    usecase "  ONNX Runtime 推理"  as UC3b
+    usecase "查看检测结果"         as UC4
+    usecase "导出/保存结果"        as UC5
+    usecase "调整置信度阈值"       as UC6
+    usecase "查看性能指标(FPS)"    as UC7
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+
+UC2 ..> UC2a : <<extend>>
+UC2 ..> UC2b : <<extend>>
+UC2 ..> UC2c : <<extend>>
+UC3 ..> UC3a : <<extend>>
+UC3 ..> UC3b : <<extend>>
+
+UC2 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+@enduml
